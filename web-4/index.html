@@ -1,0 +1,163 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0, viewport-fit=cover">
+<title>Money Talks | Join on Telegram</title>
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Sora:wght@400;600;700;800&family=Inter:wght@400;500;600&display=swap" rel="stylesheet">
+<style>
+  :root{
+    --bg:#140a03; --bg2:#2a1607;
+    --accent:#fb923c; --accent2:#ffedd5; --accent3:#c2410c;
+    --glow:rgba(251,146,60,.36);
+    --btn-text:#ffffff;
+    --text:#f5f3ee; --muted:#9aa3b5; --line:rgba(255,255,255,.09);
+  }
+
+  *{box-sizing:border-box;margin:0;padding:0}
+  html,body{height:100%}
+  body{
+    font-family:'Inter',system-ui,-apple-system,'Segoe UI',sans-serif;
+    background:var(--bg); color:var(--text);
+    min-height:100vh; min-height:100dvh;
+    display:flex; align-items:center; justify-content:center;
+    padding:28px 18px; overflow-x:hidden; position:relative;
+    transition:background .5s;
+  }
+
+  /* Aurora background */
+  .aurora{position:fixed;inset:0;z-index:0;overflow:hidden;pointer-events:none}
+  .aurora i{position:absolute;border-radius:50%;filter:blur(80px);opacity:.55;animation:float 14s ease-in-out infinite alternate}
+  .aurora i:nth-child(1){width:380px;height:380px;background:var(--accent3);top:-120px;left:-120px}
+  .aurora i:nth-child(2){width:320px;height:320px;background:var(--bg2);bottom:-100px;right:-80px;opacity:.9;animation-delay:-5s}
+  .aurora i:nth-child(3){width:220px;height:220px;background:var(--accent);bottom:10%;left:-90px;opacity:.18;animation-delay:-9s}
+  @keyframes float{to{transform:translate(60px,40px) scale(1.15)}}
+  .grid-bg{position:fixed;inset:0;z-index:0;pointer-events:none;opacity:.35;
+    background-image:linear-gradient(var(--line) 1px,transparent 1px),linear-gradient(90deg,var(--line) 1px,transparent 1px);
+    background-size:44px 44px;
+    -webkit-mask-image:radial-gradient(circle at 50% 40%,#000 0%,transparent 70%);mask-image:radial-gradient(circle at 50% 40%,#000 0%,transparent 70%)}
+
+  /* Card */
+  .card{
+    position:relative;z-index:2;width:100%;max-width:440px;text-align:center;
+    padding:46px 28px 30px;border-radius:30px;
+    background:linear-gradient(180deg,rgba(255,255,255,.06),rgba(255,255,255,.02));
+    backdrop-filter:blur(18px);-webkit-backdrop-filter:blur(18px);
+    box-shadow:0 30px 80px rgba(0,0,0,.55), inset 0 1px 0 rgba(255,255,255,.08);
+    animation:rise .9s cubic-bezier(.2,.8,.2,1) both;
+  }
+  /* animated gradient border */
+  .card::before{content:"";position:absolute;inset:0;border-radius:30px;padding:1.2px;
+    background:conic-gradient(from var(--a,0deg),transparent 0 60%,var(--accent) 75%,transparent 90%);
+    -webkit-mask:linear-gradient(#000 0 0) content-box,linear-gradient(#000 0 0);-webkit-mask-composite:xor;mask-composite:exclude;
+    animation:spin 6s linear infinite}
+  .card::after{content:"";position:absolute;inset:0;border-radius:30px;border:1px solid var(--line);pointer-events:none}
+  @property --a{syntax:'<angle>';initial-value:0deg;inherits:false}
+  @keyframes spin{to{--a:360deg}}
+  @keyframes rise{from{opacity:0;transform:translateY(30px) scale(.98)}to{opacity:1;transform:none}}
+
+  /* Logo: rounded-square monogram + orbit ring */
+  .logo-wrap{position:relative;width:118px;height:118px;margin:0 auto 26px}
+  .orbit{position:absolute;inset:-12px;border-radius:50%;border:1px dashed var(--glow);animation:rot 18s linear infinite}
+  .orbit::after{content:"";position:absolute;top:-4px;left:50%;width:8px;height:8px;border-radius:50%;background:var(--accent);box-shadow:0 0 12px var(--accent)}
+  @keyframes rot{to{transform:rotate(360deg)}}
+  .logo{position:absolute;inset:0;border-radius:32px;display:grid;place-items:center;
+    background:linear-gradient(145deg,var(--accent2),var(--accent) 45%,var(--accent3));
+    box-shadow:0 0 0 6px rgba(255,255,255,.04),0 18px 50px var(--glow);transform:rotate(-6deg)}
+  .logo span{transform:rotate(6deg);font-family:'Sora',sans-serif;font-weight:800;font-size:40px;letter-spacing:-1.5px;color:#06090f}
+    .verified{position:absolute;right:-6px;bottom:-4px;width:34px;height:34px;border-radius:50%;
+    background:var(--bg);display:grid;place-items:center;box-shadow:0 4px 14px rgba(0,0,0,.5)}
+  .verified svg{width:26px;height:26px}
+
+  .chip{display:inline-flex;align-items:center;gap:8px;font-size:12px;font-weight:600;letter-spacing:.6px;text-transform:uppercase;
+    color:var(--accent2);padding:7px 14px;border-radius:999px;background:rgba(255,255,255,.05);border:1px solid var(--line);margin-bottom:18px}
+  .live{width:7px;height:7px;border-radius:50%;background:#34d399;box-shadow:0 0 0 0 rgba(52,211,153,.7);animation:ping 1.8s infinite}
+  @keyframes ping{70%{box-shadow:0 0 0 8px rgba(52,211,153,0)}100%{box-shadow:0 0 0 0 rgba(52,211,153,0)}}
+
+  h1{font-family:'Sora',sans-serif;font-weight:800;font-size:clamp(30px,8.4vw,40px);line-height:1.1;letter-spacing:-1px;margin-bottom:14px}
+  .hl{background:linear-gradient(100deg,var(--accent3),var(--accent2) 40%,var(--accent) 60%,var(--accent3));background-size:220% auto;
+    -webkit-background-clip:text;background-clip:text;color:transparent;animation:shine 5s linear infinite}
+  @keyframes shine{to{background-position:220% center}}
+  .tagline{font-size:16px;color:var(--muted);max-width:330px;margin:0 auto 28px;line-height:1.6}
+
+  /* Benefit list */
+  .perks{list-style:none;text-align:left;display:grid;gap:10px;margin-bottom:28px}
+  .perks li{display:flex;align-items:center;gap:12px;padding:13px 15px;border-radius:16px;background:rgba(255,255,255,.035);border:1px solid var(--line);font-size:14.5px;
+    opacity:0;animation:rise .7s ease forwards}
+  .perks li:nth-child(1){animation-delay:.35s}.perks li:nth-child(2){animation-delay:.5s}.perks li:nth-child(3){animation-delay:.65s}
+  .perks .ic{flex:none;width:34px;height:34px;border-radius:11px;display:grid;place-items:center;font-size:17px;background:rgba(255,255,255,.06)}
+  .perks b{font-weight:600;color:var(--text)}
+  .perks small{display:block;color:var(--muted);font-size:12.5px;margin-top:1px}
+
+  /* CTA */
+  .cta{position:relative;display:flex;align-items:center;justify-content:center;gap:12px;width:100%;
+    padding:19px 22px;border-radius:18px;font-family:'Sora',sans-serif;font-weight:700;font-size:18px;text-decoration:none;
+    color:var(--btn-text);background:linear-gradient(135deg,var(--accent2) -20%,var(--accent) 40%,var(--accent3) 120%);
+    box-shadow:0 14px 40px var(--glow),inset 0 1px 0 rgba(255,255,255,.4);overflow:hidden;transition:transform .2s, box-shadow .2s;
+    animation:breathe 2.6s ease-in-out infinite}
+  .cta:hover{transform:translateY(-2px)}
+  .cta:active{transform:scale(.98)}
+  .cta svg{width:22px;height:22px}
+  .cta::after{content:"";position:absolute;top:0;left:-70%;width:45%;height:100%;
+    background:linear-gradient(90deg,transparent,rgba(255,255,255,.5),transparent);transform:skewX(-20deg);animation:sweep 3s ease-in-out infinite}
+  @keyframes sweep{0%,55%{left:-70%}100%{left:140%}}
+  @keyframes breathe{50%{box-shadow:0 18px 55px var(--glow),inset 0 1px 0 rgba(255,255,255,.4)}}
+  .arrow{transition:transform .25s}.cta:hover .arrow{transform:translateX(4px)}
+
+  .trust{display:flex;justify-content:center;gap:16px;flex-wrap:wrap;margin-top:16px;font-size:12.5px;color:var(--muted)}
+  .trust span{display:inline-flex;align-items:center;gap:6px}
+  .trust span::before{content:"✓";color:var(--accent);font-weight:700}
+
+  .foot{margin-top:26px;padding-top:18px;border-top:1px solid var(--line);font-size:11.5px;color:rgba(154,163,181,.7)}
+
+
+  @media (prefers-reduced-motion:reduce){*,*::before,*::after{animation:none!important}.perks li{opacity:1}}
+</style>
+</head>
+<body>
+
+<div class="aurora"><i></i><i></i><i></i></div>
+<div class="grid-bg"></div>
+
+
+<main class="card">
+  <div class="logo-wrap">
+    <div class="orbit"></div>
+    <div class="logo"><span>MT</span></div>
+    <div class="verified" title="Official channel">
+      <svg viewBox="0 0 24 24"><path fill="var(--accent)" d="M12 1l2.6 2.1 3.3-.4 1.2 3.1 3.1 1.2-.4 3.3L23 13l-2.1 2.6.4 3.3-3.1 1.2-1.2 3.1-3.3-.4L12 25l-2.6-2.1-3.3.4-1.2-3.1-3.1-1.2.4-3.3L0 13l2.1-2.6-.4-3.3 3.1-1.2 1.2-3.1 3.3.4z" transform="scale(.92) translate(1 -0.5)"/><path d="M7.5 12.3l3 3 6-6.2" stroke="#0b0816" stroke-width="2.4" fill="none" stroke-linecap="round" stroke-linejoin="round"/></svg>
+    </div>
+  </div>
+
+  <div class="chip"><span class="live"></span> Money Talks</div>
+
+  <h1>Spend Less.<br><span class="hl">Grow More.</span></h1>
+  <p class="tagline">Practical money talk and brand stories, delivered straight to your phone. Free, every day.</p>
+
+  <ul class="perks">
+    <li><span class="ic">🔥</span><div><b>Daily money talk</b><small>Quick posts you can read in 1 minute</small></div></li>
+    <li><span class="ic">🏆</span><div><b>Brand stories</b><small>How real businesses won, and what to learn</small></div></li>
+    <li><span class="ic">🎯</span><div><b>Early access</b><small>New updates before anyone else</small></div></li>
+  </ul>
+
+  <a class="cta" id="cta" href="#" target="_blank" rel="noopener">
+    <svg viewBox="0 0 24 24" fill="currentColor"><path d="M21.9 4.3 18.7 19.4c-.2 1.1-.9 1.3-1.8.8l-4.9-3.6-2.4 2.3c-.3.3-.5.5-1 .5l.3-5 9.1-8.2c.4-.4-.1-.6-.6-.2L6.1 13 1.3 11.5c-1-.3-1-1 .2-1.5L20.6 2.6c.9-.3 1.6.2 1.3 1.7z"/></svg>
+    Join Telegram Free
+    <span class="arrow">→</span>
+  </a>
+
+  <div class="trust"><span>100% Free</span><span>1-tap join</span><span>No spam</span></div>
+
+  <div class="foot">© 2026 Money Talks · Leave anytime, no questions asked</div>
+</main>
+
+<script>
+  // >>> Yahan apna Telegram link daalo <<<
+  const TELEGRAM_LINK = "https://t.me/m/FOKSHp3mNWNl";
+  document.getElementById('cta').href = TELEGRAM_LINK;
+
+</script>
+</body>
+</html>
