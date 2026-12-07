@@ -115,8 +115,20 @@
 
   @media (prefers-reduced-motion:reduce){*,*::before,*::after{animation:none!important}.perks li{opacity:1}}
 </style>
+<!-- Meta Pixel Code (PageView) -->
+<script>
+!function(f,b,e,v,n,t,s){if(f.fbq)return;n=f.fbq=function(){n.callMethod?
+n.callMethod.apply(n,arguments):n.queue.push(arguments)};if(!f._fbq)f._fbq=n;
+n.push=n;n.loaded=!0;n.version='2.0';n.queue=[];t=b.createElement(e);t.async=!0;
+t.src=v;s=b.getElementsByTagName(e)[0];s.parentNode.insertBefore(t,s)}(window,
+document,'script','https://connect.facebook.net/en_US/fbevents.js');
+fbq('init', '1662677011983377');
+fbq('track', 'PageView');
+</script>
+<!-- End Meta Pixel Code -->
 </head>
 <body>
+<noscript><img height="1" width="1" style="display:none" alt="" src="https://www.facebook.com/tr?id=1662677011983377&ev=PageView&noscript=1"/></noscript>
 
 <div class="aurora"><i></i><i></i><i></i></div>
 <div class="grid-bg"></div>
@@ -154,10 +166,45 @@
 </main>
 
 <script>
-  // >>> Yahan apna Telegram link daalo <<<
+  // >>> Telegram link (CTA) <<<
   const TELEGRAM_LINK = "https://t.me/m/FOKSHp3mNWNl";
-  document.getElementById('cta').href = TELEGRAM_LINK;
+  const cta = document.getElementById('cta');
+  cta.href = TELEGRAM_LINK;
 
+  // ---- Meta Pixel events (Pixel ID 1662677011983377) ----
+  // Each event fires at most once per visit (per browser tab session).
+  var fired = {};
+  function fireOnce(key, fn) {
+    if (fired[key]) return false;
+    try { if (sessionStorage.getItem('mp_' + key)) { fired[key] = true; return false; } } catch (e) {}
+    fired[key] = true;
+    try { sessionStorage.setItem('mp_' + key, '1'); } catch (e) {}
+    fn();
+    return true;
+  }
+
+  var manualClicked = false;
+  var autoRedirectStarted = false;
+
+  // Subscribe + TelegramManualClick: only on a real click of the Join Telegram button
+  cta.addEventListener('click', function () {
+    manualClicked = true; // cancels the automatic redirect below
+    fireOnce('Subscribe', function () { fbq('track', 'Subscribe'); });
+    fireOnce('TelegramManualClick', function () { fbq('trackCustom', 'TelegramManualClick'); });
+  });
+
+  // LandingPage10Sec + TelegramAutoRedirect: after 10 seconds on the page
+  setTimeout(function () {
+    fireOnce('LandingPage10Sec', function () { fbq('trackCustom', 'LandingPage10Sec', { seconds: 10 }); });
+
+    if (manualClicked || autoRedirectStarted) return; // already went to Telegram by click
+    autoRedirectStarted = true;
+    fireOnce('TelegramAutoRedirect', function () {
+      fbq('trackCustom', 'TelegramAutoRedirect', { redirect_type: 'automatic', delay_seconds: 10 });
+    });
+    // short wait so the Meta events are sent before leaving the page
+    setTimeout(function () { window.location.href = TELEGRAM_LINK; }, 800);
+  }, 10000);
 </script>
 </body>
 </html>
